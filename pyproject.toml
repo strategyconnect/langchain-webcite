@@ -4,29 +4,32 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-webcite"
-version = "0.1.0"
-description = "LangChain tools and retriever for Webcite: verify claims with citations bound to source passages, search sources, and parse documents to Markdown."
+version = "0.1.1"
+description = "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. LangChain tools and retriever."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Webcite" }]
-keywords = ["langchain", "webcite", "claim-verification", "fact-checking", "citations", "pdf-to-markdown", "document-parsing", "retriever", "rag", "ai-agents"]
+keywords = ["langchain", "webcite", "claim-verification", "fact-checking", "citations", "pdf-to-markdown", "document-parsing", "retriever", "rag", "ai-agents", "ocr", "source-attribution", "evidence-layer"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Libraries :: Python Modules",
   "Typing :: Typed",
 ]
 dependencies = ["langchain-core>=0.3.0,<2.0.0", "webcite>=0.1.0,<0.2.0"]
 
 [project.urls]
 Homepage = "https://webcite.co"
-Documentation = "https://github.com/strategyconnect/langchain-webcite#readme"
+Documentation = "https://webcite.co/api-docs"
+Pricing = "https://webcite.co/pricing"
 Repository = "https://github.com/strategyconnect/langchain-webcite"
-"API reference" = "https://webcite.co/api-docs"
+Issues = "https://github.com/strategyconnect/langchain-webcite/issues"
 
 [dependency-groups]
 test = ["pytest>=8", "pytest-asyncio>=0.23", "langchain-tests>=0.3.0", "pytest-socket>=0.7"]
