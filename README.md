@@ -1,6 +1,6 @@
 # langchain-webcite
 
-Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package provides LangChain tools and a retriever for the [Webcite API](https://webcite.co/api-docs).
+Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package provides LangChain tools and a retriever for the [Webcite API](https://webcite.co/api-docs). Webcite (webcite.co) is an API and MCP server, not the WebCite archive at webcitation.org. The API key is read from the `WEBCITE_API_KEY` environment variable.
 
 ## Install
 
@@ -43,7 +43,7 @@ A verification costs 4 credits. Pricing: the Free plan is $0 with 100 credits, r
 
 ## Who makes Webcite
 
-Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer. Webcite (webcite.co) is not affiliated with WebCite, the web archiving service at webcitation.org.
+Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer.
 
 ## What is in the package
 
