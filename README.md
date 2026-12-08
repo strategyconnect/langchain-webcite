@@ -1,19 +1,6 @@
 # langchain-webcite
 
-LangChain tools and a retriever for [Webcite](https://webcite.co), one evidence suite for AI
-apps and agents: document parsing and OCR to Markdown, claim verification with verdicts,
-citations bound to source passages, and source search.
-
-| Class | Kind | What it does | Credits |
-|---|---|---|---|
-| `WebciteVerifyClaimTool` | Tool | Checks a claim and returns a verdict, a summary and citations with URL, stance and the source passage | 4 per claim |
-| `WebciteSearchSourcesTool` | Tool | Finds sources for a query, with the matching passage | 2 per search |
-| `WebciteExtractDocumentTool` | Tool | Reads a PDF, scan, image, spreadsheet or office file at a URL into Markdown | Per page, at cost |
-| `WebciteRetriever` | Retriever | Source search as LangChain `Document`s (passage as content, URL, title and stance as metadata) | 2 per query |
-| `WebciteToolkit` | Toolkit | The three tools sharing one client | |
-
-Prices are on [webcite.co/pricing](https://webcite.co/pricing). The Free plan includes 100
-credits, renewing every 30 days while credits remain.
+Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package provides LangChain tools and a retriever for the [Webcite API](https://webcite.co/api-docs). Webcite (webcite.co) is an API and MCP server, not the WebCite archive at webcitation.org. The API key is read from the `WEBCITE_API_KEY` environment variable.
 
 ## Install
 
@@ -25,21 +12,7 @@ export WEBCITE_API_KEY=...   # create one at https://webcite.co/api-keys
 Python 3.10 or newer. Depends on `langchain-core` and the official
 [`webcite`](https://github.com/strategyconnect/webcite-python) Python SDK.
 
-## Use the tools in an agent
-
-```python
-from langchain.agents import create_agent
-from langchain_webcite import WebciteToolkit
-
-agent = create_agent(
-    "anthropic:claude-sonnet-5",
-    tools=WebciteToolkit().get_tools(),
-    system_prompt="Check each claim with webcite_verify_claim and cite the URLs it returns.",
-)
-agent.invoke({"messages": [{"role": "user", "content": "Can you see the Great Wall from the Moon?"}]})
-```
-
-## Verify a claim
+## First call
 
 ```python
 from langchain_webcite import WebciteVerifyClaimTool
@@ -65,6 +38,36 @@ shortened here:
 Pass `source_urls` to check the claim against specific pages instead of searching the web.
 When the tool is called by a model (with a `ToolCall`), the full API response is attached as the
 `ToolMessage` artifact, so nothing is lost when the model only sees the compact text.
+
+A verification costs 4 credits. Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
+
+## Who makes Webcite
+
+Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer.
+
+## What is in the package
+
+| Class | Kind | What it does | Credits |
+|---|---|---|---|
+| `WebciteVerifyClaimTool` | Tool | Checks a claim and returns a verdict, a summary and citations with URL, stance and the source passage | 4 per claim |
+| `WebciteSearchSourcesTool` | Tool | Finds sources for a query, with the matching passage | 2 per search |
+| `WebciteExtractDocumentTool` | Tool | Reads a PDF, scan, image, spreadsheet or office file at a URL into Markdown | Per page, at cost |
+| `WebciteRetriever` | Retriever | Source search as LangChain `Document`s (passage as content, URL, title and stance as metadata) | 2 per query |
+| `WebciteToolkit` | Toolkit | The three tools sharing one client | |
+
+## Use the tools in an agent
+
+```python
+from langchain.agents import create_agent
+from langchain_webcite import WebciteToolkit
+
+agent = create_agent(
+    "anthropic:claude-sonnet-5",
+    tools=WebciteToolkit().get_tools(),
+    system_prompt="Check each claim with webcite_verify_claim and cite the URLs it returns.",
+)
+agent.invoke({"messages": [{"role": "user", "content": "Can you see the Great Wall from the Moon?"}]})
+```
 
 ## Parse a document to Markdown
 
