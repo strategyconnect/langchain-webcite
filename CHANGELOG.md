@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.2.0 (9 December 2026)
+
+- Added `WebciteLoader`, a LangChain document loader. It reads a PDF, scan, image, spreadsheet
+  or office file from a local path or a direct URL through Webcite document extraction and
+  returns one `Document` per page or sheet, or one per block with `split="element"`.
+  Metadata carries `source`, `page`, `kind`, `index`, `extraction_method` and `state`, the
+  API's `content_sha256`, `page_type`, `mode` and `operation_id` when returned, `asset_id` and
+  `source_version_id` for an uploaded file, and `bbox` with the page geometry for a block.
+- Added `WebciteExtractionError`, raised when Webcite answers that the document could not be
+  read, with the API's `code` and `reason`.
+- The tools, the toolkit and the retriever are unchanged.

@@ -1,6 +1,6 @@
 # langchain-webcite
 
-Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package provides LangChain tools and a retriever for the [Webcite API](https://webcite.co/api-docs). Webcite (webcite.co) is an API and MCP server, not the WebCite archive at webcitation.org. The API key is read from the `WEBCITE_API_KEY` environment variable.
+Webcite ([webcite.co](https://webcite.co)) reads documents, checks every claim against sources, and cites the exact evidence. It turns PDFs, scans, spreadsheets and office files into Markdown with page and cell positions, binds each citation to the quoted passage, and checks figures and numbers. This package provides a LangChain document loader, tools and a retriever for the [Webcite API](https://webcite.co/api-docs). Webcite (webcite.co) is an API and MCP server, not the WebCite archive at webcitation.org. The API key is read from the `WEBCITE_API_KEY` environment variable.
 
 ## Install
 
@@ -41,6 +41,81 @@ When the tool is called by a model (with a `ToolCall`), the full API response is
 
 A verification costs 4 credits. Pricing: the Free plan is $0 with 100 credits, renewing every 30 days while credits remain. Builder is $20 per month with 500 credits per month and $0.04 per additional credit. See [webcite.co/pricing](https://webcite.co/pricing).
 
+## Document loader
+
+`WebciteLoader` reads a PDF, scan, image, spreadsheet or office file through Webcite and returns
+LangChain `Document` objects, one per page or sheet. Each one carries the page number and the
+fields a citation needs.
+
+```python
+from langchain_webcite import WebciteLoader
+
+loader = WebciteLoader("https://webcite.co/samples/number-checks/D04.pdf", mode="lite")
+docs = loader.load()
+
+print(len(docs))
+print(docs[0].metadata)
+print(docs[0].page_content[:120])
+print(loader.last_response["usage"])
+```
+
+Output from a run against the API on 9 December 2026 (the operation id is shortened):
+
+```text
+3
+{'source': 'https://webcite.co/samples/number-checks/D04.pdf', 'page': 1, 'kind': 'page', 'index': 1, 'extraction_method': 'ocr', 'page_type': 'table', 'mode': 'lite', 'state': 'complete', 'operation_id': 'ff24df74-...'}
+# Halvering Payroll Systems: board pack summary
+
+*Prepared by management for the board meeting of 5 March 2026. Figures
+{'credits': 0.1551, 'pages': 3, 'page_charges': [{'page': 1, 'page_type': 'table', 'credits': 0.0741}, {'page': 2, 'page_type': 'table', 'credits': 0.0673}, {'page': 3, 'page_type': 'complex_text', 'credits': 0.0137}]}
+```
+
+`file_path` is a local path or a direct URL. A URL is read by Webcite directly. A local file is
+uploaded first, which is free, and its Documents also carry `asset_id` and `source_version_id`.
+`page` is the 1-based page number Webcite returns, and `sheet` names the tab for a workbook.
+`mode="lite"` is the faster, lower-cost read and `mode="standard"` the higher-accuracy read.
+Extraction is one request that returns when every page is read, charged per page; the receipt
+is on `loader.last_response["usage"]`.
+
+Pass `split="element"` for one Document per block on the page (title, text, table, picture and
+so on), each with its bounding box:
+
+```python
+loader = WebciteLoader("D04.pdf", mode="lite", split="element")
+docs = loader.load()
+print(len(docs))
+print(docs[0].metadata)
+```
+
+Recorded on 9 December 2026 from a local copy of the same file, saved one folder up, so `source`
+reads `../sample/D04.pdf` (ids shortened):
+
+```text
+28
+{'source': '../sample/D04.pdf', 'page': 1, 'kind': 'page', 'index': 1, 'extraction_method': 'ocr', 'page_type': 'table', 'mode': 'lite', 'asset_id': '12293fa8-...', 'source_version_id': 'd94c4c27-...', 'state': 'complete', 'operation_id': '7f522011-...', 'coordinate_system': 'normalized-top-left-v1', 'page_width': 595, 'page_height': 842, 'rotation': 0, 'element_index': 0, 'element_type': 'title', 'bbox': [0.10120248414218984, 0.07279869723808455, 0.687394154293887, 0.09260511048792942]}
+```
+
+`bbox` is `[x0, y0, x1, y1]` as fractions of the page width and height, with the origin at the
+top left. A page that comes back without blocks stays one Document.
+
+A document Webcite could not read raises `WebciteExtractionError` with the API's `code` and
+`reason`. A partial read returns the pages that were read, sets `state` to `partial` in their
+metadata and warns with the pages that were left out.
+
+To split the pages for indexing, pass them to a text splitter; page metadata stays on every
+chunk. Continuing from the first example (`pip install langchain-text-splitters`):
+
+```python
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+chunks = RecursiveCharacterTextSplitter(chunk_size=800, chunk_overlap=80).split_documents(docs)
+print(len(chunks), chunks[-1].metadata["page"])
+```
+
+```text
+10 3
+```
+
 ## Who makes Webcite
 
 Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer.
@@ -49,6 +124,7 @@ Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and We
 
 | Class | Kind | What it does | Credits |
 |---|---|---|---|
+| `WebciteLoader` | Document loader | Reads a PDF, scan, image, spreadsheet or office file from a path or URL into `Document`s, one per page or per block, with page, state and bounding-box metadata | Per page, at cost |
 | `WebciteVerifyClaimTool` | Tool | Checks a claim and returns a verdict, a summary and citations with URL, stance and the source passage | 4 per claim |
 | `WebciteSearchSourcesTool` | Tool | Finds sources for a query, with the matching passage | 2 per search |
 | `WebciteExtractDocumentTool` | Tool | Reads a PDF, scan, image, spreadsheet or office file at a URL into Markdown | Per page, at cost |
@@ -126,9 +202,10 @@ make check     # ruff, mypy, pytest
 make build     # wheel and sdist in dist/
 ```
 
-Tests run the LangChain standard tool and retriever tests (`langchain-tests`) against recorded
-API responses in `tests/fixtures`; sockets are disabled, so no test reaches the network or spends
-credits. Examples are in [`examples/`](examples).
+Tests run the LangChain standard tool and retriever tests (`langchain-tests`) and the loader
+tests against recorded API responses in `tests/fixtures`, with sockets disabled. One test in
+`tests/integration_tests` reads a 3-page sample PDF through the live API; it runs only when
+`WEBCITE_API_KEY` is set and is charged for those pages. Examples are in [`examples/`](examples).
 
 ## Links
 
