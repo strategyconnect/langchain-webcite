@@ -125,10 +125,10 @@ Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and We
 | Class | Kind | What it does | Credits |
 |---|---|---|---|
 | `WebciteLoader` | Document loader | Reads a PDF, scan, image, spreadsheet or office file from a path or URL into `Document`s, one per page or per block, with page, state and bounding-box metadata | Per page, at cost |
-| `WebciteVerifyClaimTool` | Tool | Checks a claim and returns a verdict, a summary and citations with URL, stance and the source passage | 4 per claim |
+| `WebciteVerifyClaimTool` | Tool | Checks a claim and returns a verdict, a summary and citations with stance, the source passage and a URL that opens that passage (the page URL when Webcite has no passage link) | 4 per claim |
 | `WebciteSearchSourcesTool` | Tool | Finds sources for a query, with the matching passage | 2 per search |
 | `WebciteExtractDocumentTool` | Tool | Reads a PDF, scan, image, spreadsheet or office file at a URL into Markdown | Per page, at cost |
-| `WebciteRetriever` | Retriever | Source search as LangChain `Document`s (passage as content, URL, title and stance as metadata) | 2 per query |
+| `WebciteRetriever` | Retriever | Source search as LangChain `Document`s (passage as content, URL, title and stance as metadata; the URL opens the passage when Webcite returns a passage link) | 2 per query |
 | `WebciteToolkit` | Toolkit | The three tools sharing one client | |
 
 ## Use the tools in an agent
