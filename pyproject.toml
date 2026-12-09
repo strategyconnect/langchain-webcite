@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-webcite"
-version = "0.1.1"
-description = "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. LangChain tools and retriever."
+version = "0.2.0"
+description = "Webcite reads documents into Markdown with page and cell positions, checks every claim against sources, and cites the exact evidence, with each citation bound to the quoted passage and figures and numbers checked. LangChain document loader, tools and retriever."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "Webcite" }]
-keywords = ["langchain", "webcite", "claim-verification", "fact-checking", "citations", "pdf-to-markdown", "document-parsing", "retriever", "rag", "ai-agents", "ocr", "source-attribution", "evidence-layer"]
+keywords = ["langchain", "webcite", "claim-verification", "fact-checking", "citations", "pdf-to-markdown", "document-parsing", "document-loader", "retriever", "rag", "ai-agents", "ocr", "source-attribution", "evidence-layer"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
