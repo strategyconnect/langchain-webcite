@@ -16,6 +16,7 @@ from langchain_webcite import (
     WebciteToolkit,
     WebciteVerifyClaimTool,
 )
+from langchain_webcite._format import verification_text
 from tests.conftest import RecordedApi, recorded_client
 
 W9 = "https://www.irs.gov/pub/irs-pdf/fw9.pdf"
@@ -95,6 +96,22 @@ def test_missing_key_fails_with_the_action_to_take(monkeypatch: pytest.MonkeyPat
 def test_reads_key_from_environment(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("WEBCITE_API_KEY", "env-key")
     assert WebciteVerifyClaimTool().client is not None
+
+
+def test_verify_text_gives_the_passage_deep_link_when_there_is_one() -> None:
+    page = "https://www.nasa.gov/image-article/great-wall/"
+    deep = page + "#:~:text=the%20wall%20isn%27t%20visible%20from%20the%20moon"
+    response = {
+        "citations": [
+            {"id": "1", "url": page, "deep_link": deep, "evidence": {"quoteMatch": "exact"}},
+            {"id": "2", "url": "https://example.com/", "evidence": {"quoteMatch": "none"}},
+        ]
+    }
+    first, second = json.loads(verification_text(response, max_citations=5))["citations"]
+    assert first["url"] == page
+    assert first["deep_link"] == deep
+    assert second["url"] == "https://example.com/"
+    assert "deep_link" not in second
 
 
 EXAMPLES: dict[type[BaseTool], dict[str, Any]] = {
