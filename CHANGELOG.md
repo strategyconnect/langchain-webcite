@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (9 December 2026)
+
+- Verify and search tool text and retriever metadata include `deep_link`, which opens the cited
+  passage, when the API returns one.
+- Development installs resolve `webcite` from PyPI.
+
 ## 0.2.0 (9 December 2026)
 
 - Added `WebciteLoader`, a LangChain document loader. It reads a PDF, scan, image, spreadsheet
