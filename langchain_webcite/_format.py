@@ -21,13 +21,14 @@ def _citations(response: Mapping[str, Any]) -> list[Mapping[str, Any]]:
 def citation_summary(citation: Mapping[str, Any]) -> dict[str, Any]:
     """The fields of one citation that identify the source and the bound passage.
 
-    ``url`` is the citation's ``deep_link`` (the page URL with a text fragment that opens the
-    cited passage) when the API returns one, otherwise the page URL.
+    ``deep_link`` (the page URL with a text fragment that opens the cited passage) is included
+    only when the API returns one.
     """
     passage = citation.get("passage") or {}
     summary = {
         "id": citation.get("id"),
-        "url": citation.get("deep_link") or citation.get("url"),
+        "url": citation.get("url"),
+        "deep_link": citation.get("deep_link"),
         "title": citation.get("title"),
         "stance": citation.get("stance"),
         "passage": passage.get("text") or citation.get("snippet"),

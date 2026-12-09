@@ -108,8 +108,10 @@ def test_verify_text_gives_the_passage_deep_link_when_there_is_one() -> None:
         ]
     }
     first, second = json.loads(verification_text(response, max_citations=5))["citations"]
-    assert first["url"] == deep
+    assert first["url"] == page
+    assert first["deep_link"] == deep
     assert second["url"] == "https://example.com/"
+    assert "deep_link" not in second
 
 
 EXAMPLES: dict[type[BaseTool], dict[str, Any]] = {
