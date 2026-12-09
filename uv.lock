@@ -635,7 +635,7 @@ test = [
 [package.metadata]
 requires-dist = [
     { name = "langchain-core", specifier = ">=0.3.0,<2.0.0" },
-    { name = "webcite", git = "https://github.com/strategyconnect/webcite-python?rev=9c144346a111c354fc7d11322bac03d56e6659d1" },
+    { name = "webcite", specifier = ">=0.1.0,<0.2.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1954,10 +1954,14 @@ wheels = [
 
 [[package]]
 name = "webcite"
-version = "0.1.0"
-source = { git = "https://github.com/strategyconnect/webcite-python?rev=9c144346a111c354fc7d11322bac03d56e6659d1#9c144346a111c354fc7d11322bac03d56e6659d1" }
+version = "0.1.4"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/05/24/5722a4ef3bec5929544e66c9f34b48c16dffadbcdd323bc3a1d3ae91cd7d/webcite-0.1.4.tar.gz", hash = "sha256:c6c5dff474b3773e087e923c1f685c24fb0deddb1d77ed5f9de2ce45747ad94d", size = 74754, upload-time = "2026-12-09T02:30:27.886Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/66/1a/4abec88c9421a1de1eacf36f0c015f2c4f2e552a10d1d38d5413221c01b5/webcite-0.1.4-py3-none-any.whl", hash = "sha256:25ad16b63220570e5af2ecbabd366e0e870ab921b41615fb5109f5969b3cffb5", size = 24752, upload-time = "2026-12-09T02:30:26.724Z" },
 ]
 
 [[package]]

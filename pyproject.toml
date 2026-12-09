@@ -35,11 +35,6 @@ Issues = "https://github.com/strategyconnect/langchain-webcite/issues"
 test = ["pytest>=8", "pytest-asyncio>=0.23", "langchain-tests>=0.3.0", "pytest-socket>=0.7"]
 lint = ["ruff>=0.5", "mypy>=1.10"]
 
-# Until `webcite` is on PyPI, development installs take it from its public repository.
-# Built wheels and sdists carry only the version requirement above.
-[tool.uv.sources]
-webcite = { git = "https://github.com/strategyconnect/webcite-python", rev = "9c144346a111c354fc7d11322bac03d56e6659d1" }
-
 [tool.hatch.build.targets.wheel]
 packages = ["langchain_webcite"]
 
