@@ -116,6 +116,13 @@ print(len(chunks), chunks[-1].metadata["page"])
 10 3
 ```
 
+## Measured results
+
+- [Citation-resolves benchmark](https://webcite.co/benchmarks/citation-resolves): four AI models with web search wrote short reports carrying 1,266 citations on 7 December 2026. 1,004 opened as readable text, 4 were dead links, and 441 opened on a page that stated every fact in the sentence it was cited for.
+- [Number-check benchmark](https://webcite.co/benchmarks/number-checks): a published set of 40 PDFs with 45 planted errors. The document check flagged 3 of 45 on 7 December 2026 and 45 of 45 on 8 December, after a fix. Webcite wrote the documents and wrote the checks after seeing them; the PDFs, answer key and scoring script are public.
+- [Citation accuracy benchmark](https://webcite.co/benchmarks/citation-accuracy): 448 labelled citations for testing whether a quote is in its source.
+- In its own full run, Webcite scored 91.74 overall on [ParseBench 2](https://webcite.co/benchmarks), the public document parsing benchmark.
+
 ## Who makes Webcite
 
 Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and Webcite are both products of StrategyConnect. [Marvin](https://consultmarvin.com) is the team's strategy agent harness. Webcite is the evidence layer.
@@ -128,7 +135,7 @@ Webcite is built by StrategyConnect (StrategyConnect FZCO, Dubai). Marvin and We
 | `WebciteVerifyClaimTool` | Tool | Checks a claim and returns a verdict, a summary and citations with the page URL, stance, the source passage and, when available, a `deep_link` that opens the passage | 4 per claim |
 | `WebciteSearchSourcesTool` | Tool | Finds sources for a query, with the matching passage | 2 per search |
 | `WebciteExtractDocumentTool` | Tool | Reads a PDF, scan, image, spreadsheet or office file at a URL into Markdown | Per page, at cost |
-| `WebciteRetriever` | Retriever | Source search as LangChain `Document`s (passage as content; URL, title, stance and, when available, a `deep_link` that opens the passage as metadata) | 2 per query |
+| `WebciteRetriever` | Retriever | Source search as LangChain `Document`s (passage as content; URL, title and, when available, a `deep_link` that opens the passage as metadata). Source search runs no stance analysis | 2 per query |
 | `WebciteToolkit` | Toolkit | The three tools sharing one client | |
 
 ## Use the tools in an agent
