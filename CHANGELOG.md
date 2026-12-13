@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (13 December 2026)
+
+- README: links to Webcite's measured benchmark results, and the retriever row no longer lists a
+  stance field (source search returns none).
+
 ## 0.2.1 (9 December 2026)
 
 - Verify and search tool text and retriever metadata include `deep_link`, which opens the cited
