@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3 (14 December 2026)
+
+- A source the API could not read (`snippet_source` of `grounding` or `fallback`) no longer has
+  its model-written snippet shown as the passage; the snippet is used only when it was read from
+  the page.
+
 ## 0.2.2 (13 December 2026)
 
 - README: links to Webcite's measured benchmark results, and the retriever row no longer lists a
