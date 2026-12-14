@@ -51,3 +51,28 @@ def test_source_without_passage_keeps_its_title() -> None:
     docs = WebciteRetriever(client=client).invoke("q")
     assert docs[0].page_content == "Example A"
     assert docs[0].metadata["url"] == "https://example.org/a"
+
+
+def test_model_written_snippet_is_not_used_as_page_text() -> None:
+    import httpx
+
+    unread = {
+        "url": "https://example.org/a",
+        "title": "Example A",
+        "snippet": "Claims regarding the revenue are CONFIRMED",
+        "snippet_source": "grounding",
+    }
+    read = {
+        **unread,
+        "url": "https://example.org/b",
+        "snippet": "Revenue was $245.1 billion",
+        "snippet_source": "fetched",
+    }
+
+    def answer(_: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"claim_groups": [{"citations": [unread, read]}]})
+
+    client = Webcite("test-key", http_client=httpx.Client(transport=httpx.MockTransport(answer)))
+    docs = WebciteRetriever(client=client).invoke("q")
+    assert docs[0].page_content == "Example A"
+    assert docs[1].page_content == "Revenue was $245.1 billion"

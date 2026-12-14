@@ -18,6 +18,11 @@ def _citations(response: Mapping[str, Any]) -> list[Mapping[str, Any]]:
     return list(response.get("citations") or [])
 
 
+def _page_snippet(citation: Mapping[str, Any]) -> str | None:
+    """The snippet only when read from the page (grounding and fallback snippets are model text)."""
+    return citation.get("snippet") if citation.get("snippet_source") in (None, "fetched") else None
+
+
 def citation_summary(citation: Mapping[str, Any]) -> dict[str, Any]:
     """The fields of one citation that identify the source and the bound passage.
 
@@ -31,7 +36,7 @@ def citation_summary(citation: Mapping[str, Any]) -> dict[str, Any]:
         "deep_link": citation.get("deep_link"),
         "title": citation.get("title"),
         "stance": citation.get("stance"),
-        "passage": passage.get("text") or citation.get("snippet"),
+        "passage": passage.get("text") or _page_snippet(citation),
     }
     return {key: value for key, value in summary.items() if value is not None}
 
